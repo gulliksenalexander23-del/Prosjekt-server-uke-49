@@ -44,7 +44,9 @@ start med å kjør som admin for å gjøre disse komandoene i powershell.
 ![alt text](<STEG 3 Get-SERVICE DNS OG NTDS.PNG>)
 
 ![alt text](<STEG 3 NSLOOKUP.PNG>)
+
 jeg kjørte kommandoen dcdig i powershell og fikk passed test på alle primary tests
+
 ## Steg 4 Undersøk Domenet i Powershell
 
 ### Get-ADDomain
