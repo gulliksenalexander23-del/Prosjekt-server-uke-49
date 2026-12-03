@@ -80,4 +80,43 @@ For å flytte CLIENT01 må jeg inn på computers og opprette en ny OU som heter 
 
 ### Steg 2 Brukere
 ![alt text](<sjekkpunkt 2 steg 2 brukere admin.PNG>) 
-![alt text](<sjekkpunkt 2 steg 2 brukere support.PNG>)
+![alt text](<sjekkpunkt 2 steg 2 brukere support.PNG>) 
+
+har gjort test i skjekkpunkt 3 knyttet til felles mappen og grupper med tilgang og ikke tilgang.
+
+# Steg 3 Globale Grupper
+her kan vi se alle gruppene i sin egen enhet.
+
+![alt text](<sjekkpunkt 2 steg 3 Globale Grupper.PNG>) 
+
+# skjekkpunkt 3 Gruppebasert Filtilgang og AGDLP
+
+### Steg 1 Domenelokale Ressursgrupper
+Legg riktige globale grupper (GG) inn i den tilhørende domenelokale gruppen (DL).
+
+Gi DL-gruppen tilgang til riktig mappe eller ressurs.
+
+Hvorfor? Dette gjør administrasjonen enklere og mer oversiktlig. Du styrer hvem som får tilgang ved å legge brukere i GG-grupper, mens rettighetene styres gjennom DL-gruppene. Da slipper du å tildele rettigheter til hver enkelt bruker.
+
+### Steg 2 – Opprett og del en ressurs
+ \\\SERVER01\Users\admin\Desktop\felles mappe
+
+jeg lagde felles mappe for gruppene her er pathen for mappeplasseringen.
+
+![alt text](<FELLES MAPPE TILGANG.PNG>)
+
+### Steg 3 Test både tillatelse og avslag
+Først tok jeg en test på en bruker som lagt til i OU-gruppen admin for skjekk om emma.hansen har tilgang på felles mappen. 
+
+![alt text](<test for bruker som er admin og har tilgang.png>)
+
+
+Jeg valgte å lage testbruker som ola.nordmann for utføre en test som ikke er et medlem av de privilegte gruppene.
+
+ Ved dette logget jeg på ola.nordmann på CLIENT01 skriv inn plassering for felles mappen som ola nordmann ikke har tilgang på.
+
+![alt text](<Test for bruker som ikke skal ha tilgang.png>) 
+
+
+
+
