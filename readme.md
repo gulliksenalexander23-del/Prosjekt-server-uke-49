@@ -139,5 +139,20 @@ Kjeden viser hvordan en bruker får tilgang på en delt mappe gjennom grupper i 
 # Skjekkpunkt 4 Group Policy og sentral administrasjon
 
 ### Steg 1 Lag en tydelig GPO
+Startet med å åpene grope policy managerment editor. åpent mappen til administrasjon. Det sammen gjør vi for support.
+create a GPO in this domain and link it her. skrev navn på ny GPO. 
+ 
+ edit - policies - admninistrative templates - desktop - desktop - desktop wallpaper også enabled
 
+Deretter legger vi inn path for hvor bildet ligger på mappen til den gruppen som har blit tildelt GPO for. 
 
+### Admin: //server01\Users\admin\Desktop\felles mappe\landscape.jpg
+### Support: //server01\Users\support\nature.jpg
+
+### Steg 2  Verifiser fra klienten
+![alt text](<gpupdate emma.hansen.png>)
+
+Skrive in gpresult /r i cmd 
+![alt text](<gpresult emma.hansen.png>)
+
+### Steg 3 Se på kontosikkerhet
