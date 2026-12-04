@@ -117,6 +117,27 @@ Jeg valgte å lage testbruker som ola.nordmann for utføre en test som ikke er e
 
 ![alt text](<Test for bruker som ikke skal ha tilgang.png>) 
 
+# Steg 4 Les Rettighetskjeden
+### Domenebruker
+ en bruker er opprettet i domenet
+### Globale grupper
+brukeren blir lagt til i en global gruppe som beskriver hvliken avdeling de hører til.
+Eksmepler på dette er:
+GG-administrasjon
+GG-Support
+### Domenelokal gruppe
+den globale gruppen legges inn i riktig domenelokal gruppe som GG-administrasjon til DL-Felles-Administrasjon-RW og GG-Support til DL-Felles-Support-RW
 
+### Rettigheter 
+Den domenelokale gruppen får les og  skrive tilgang (RW) til rikitg delt mappe. 
+
+### Delt mappe 
+ \\\SERVER01\Users\admin\Desktop\felles mappe
+
+Kjeden viser hvordan en bruker får tilgang på en delt mappe gjennom grupper i Active directory
+
+# Skjekkpunkt 4 Group Policy og sentral administrasjon
+
+### Steg 1 Lag en tydelig GPO
 
 
