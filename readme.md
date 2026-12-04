@@ -84,7 +84,7 @@ For å flytte CLIENT01 må jeg inn på computers og opprette en ny OU som heter 
 
 har gjort test i skjekkpunkt 3 knyttet til felles mappen og grupper med tilgang og ikke tilgang.
 
-# Steg 3 Globale Grupper
+### Steg 3 Globale Grupper
 her kan vi se alle gruppene i sin egen enhet.
 
 ![alt text](<sjekkpunkt 2 steg 3 Globale Grupper.PNG>) 
@@ -101,7 +101,7 @@ Hvorfor? Dette gjør administrasjonen enklere og mer oversiktlig. Du styrer hvem
 ### Steg 2 – Opprett og del en ressurs
  \\\SERVER01\Users\admin\Desktop\felles mappe
 
-jeg lagde felles mappe for gruppene her er pathen for mappeplasseringen.
+jeg lagde felles mappe for gruppene her er pathen for mappeplasseringen. ved dette gikk jeg inn på share advanced shareing gokjente for everyone sånn at filmappen git tilgang for gruppen. videre logget jeg på cliten pc-en for å legge til nettverkspasseringen i filutforsker sånn at vi får tilgang mellom server pc-en og client pc-en når det gjelder delte filmapper.
 
 ![alt text](<FELLES MAPPE TILGANG.PNG>)
 
@@ -156,3 +156,104 @@ Skrive in gpresult /r i cmd
 ![alt text](<gpresult emma.hansen.png>)
 
 ### Steg 3 Se på kontosikkerhet
+alle i en gruppe har blitt satt til et felles passord for kunne gjøre det enklere å logge seg på. gjennom sikkerhet i dette tilfelle er det lettere ha det sånn. 
+
+om man skulle øke sikkerheten vil man nok lagt til et passord for hver enkel person i hver gruppe. dette passordet kunne ha gjort at man måtte skrive inn passordet men om man skriver det feil x antall gang så må man vente x anntall minutter.
+
+# Sjekkpunkt 5 – logging, sikkerhet og systematisk feilsøking
+
+### Steg 1 Event viewer
+Brukte SERVER01 pc-en til å søke etter event viewer. i event vieser valgte jeg security for skjekke logg inn på noha berg som jeg logget på med CLIENT01 PC-en.
+
+![alt text](<noha.berg event viewer.PNG>)
+ her kan vi se når han logget på, når hendelsen har skjedd og om han lykkes for å logge på.
+
+ ### Steg 2 Enkel sikkerhetskontroll
+ 
+### Windows Firewall-profil
+Jeg kontrollerte Windows Firewall på CLIENT01. Brannmuren er aktivert på alle tre profilene. Ingen endringer er nødvendig.
+
+ ![alt text](<firewall profile.PNG>)
+
+### Passord-/kontolåsepolicy
+Jeg kontrollerte domenets passordpolicy. Policyen krever minimum 7 tegn og har en kontolåsepolicy.
+
+![alt text](<domain password.PNG>) 
+
+### at vanlige brukere ikke er lokale administratorer på CLIENT01
+![alt text](<whoami groups.png>)
+![alt text](<admin access.PNG>)
+### **Valgt funn: Den ekstra brukerkontoen** **admin**
+
+#### **Begrunnelse for å endre:**
+
+1. **Sikkerhetsrisiko (Økt angrepsflate):** Å ha en ekstra lokal administratorkonto som heter admin ved siden av den innebygde Administrator \-kontoen er en vanlig sårbarhet. Hvis admin\-kontoen har et svakt eller gjenbrukt passord, kan angripere bruke den til å skaffe seg full tilgang til maskinen eller bevege seg videre i nettverket.
+
+2. **Prinsippet om minste tilgang (Least Privilege):** I et Active Directory-domene skal daglig administrasjon utføres via domenegrupper (som `Domain Admins`) eller personlige admin-kontoer[1]. En generell lokal `admin`\-konto er normalt overflødig.
+
+#### **Anbefalt handling:**
+
+* **Fjern tilgangen:** Fjern `admin`\-brukeren fra den lokale administratorgruppen i `cmd` med kommandoen:
+
+```
+net localgroup Administrators admin /delete
+
+```
+
+### **Unntak (Når det kun bør DOKUMENTERES):**
+
+Dersom admin er en **spesifikk testbruker** eller en dedikert konto du bevisst opprettet for en spesiell oppgave i lab-miljøet ditt, skal du **bare dokumentere det**:
+
+### Loggfør *hvorfor*
+ admin\-kontoen har administratortilgang, hvem som eier den, og at dette er en midlertidig avvik fra standardkonfigurasjonen i lab-miljøet.
+
+ # Steg 3 – kontrollert feil
+ Kontrollert feil
+Feiltype: Feil DNS-konfigurasjon på CLIENT01.
+
+1. Symptom
+CLIENT01 hadde problemer med å finne domenekontrolleren og kommunisere med Active Directory.
+
+2. Hypotese
+Jeg mistenkte at klientmaskinen brukte feil DNS-server. Active Directory er avhengig av riktig DNS-konfigurasjon for å finne domenekontrolleren.
+
+3. Test
+Jeg åpnet CMD på CLIENT01 og kjørte ipconfig /all for å undersøke DNS-innstillingene.
+
+Deretter testet jeg domenenavnet med nslookup.
+
+4. Funn
+Jeg fant ut at CLIENT01 brukte feil DNS-server. Klienten pekte ikke på DNS-serveren til domenekontrolleren.
+
+5. Løsning
+Jeg endret DNS-innstillingen på CLIENT01 slik at den brukte IP-adressen til domenekontrolleren som DNS-server.
+
+6. Ny test
+Etter endringen kjørte jeg ipconfig /all på nytt for å kontrollere DNS-innstillingen.
+
+Jeg testet også med nslookup og nltest /dsgetdc for å kontrollere at klienten kunne finne domenekontrolleren.
+
+Resultat: 
+### før feilen retters
+![alt text](image.png)
+
+### test av feilen 
+![alt text](<A-NETT nslookup feil på dns.png>)
+
+### løsnig av dns 
+![alt text](<dns endring for test av domene.png>)
+
+### ipconfig / all etter endring av dns 
+
+![alt text](<ipconfig all etter ering av dns.png>)
+
+### nslookup etter endring av dns
+
+![alt text](<nslookup etter dns endring .png>)
+
+### funn av domenekontroller 
+
+![alt text](<nltest dsgetdc funnet domenekontroller.png>)
+
+Konklusjon
+Feilen skyldtes feil DNS-konfigurasjon på CLIENT01. Etter at DNS-innstillingen ble rettet, gjennomførte jeg nye tester for å kontrollere at klienten kunne finne domenekontrolleren. Dette bekreftet at tiltaket fungerte.
